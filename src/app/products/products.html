@@ -1,0 +1,102 @@
+<div style="text-align:right; margin-bottom:20px;">
+
+  <!-- ADMIN ONLY BUTTON -->
+  <button *ngIf="isAdmin"
+          (click)="openPopup()"
+          style="margin-right:10px;">
+    Manage Products
+  </button>
+
+  <!-- CART BUTTON -->
+  <button routerLink="/cart">
+    Cart ({{ cartService.getItems().length }})
+  </button>
+
+</div>
+
+
+<!-- PRODUCTS LIST -->
+<div *ngFor="let product of products"
+     style="border:1px solid #ccc; padding:15px; margin-bottom:15px; border-radius:6px;">
+
+  <h3>{{ product.name }}</h3>
+  <p>{{ product.price | currency:'USD' }}</p>
+
+  <button
+    (click)="addToCart(product)"
+    [disabled]="product.added">
+    {{ product.added ? 'Added' : 'Add to Cart' }}
+  </button>
+
+</div>
+
+
+<!-- POPUP -->
+<div *ngIf="showPopup"
+     style="position:fixed;
+            top:0;
+            left:0;
+            width:100%;
+            height:100%;
+            background:rgba(0,0,0,0.5);
+            display:flex;
+            justify-content:center;
+            align-items:center;">
+
+  <div style="background:white;
+              padding:20px;
+              width:450px;
+              border-radius:10px;">
+
+    <h3>Manage Products</h3>
+
+    <div *ngFor="let product of tempProducts; let i = index">
+
+      <div style="display:flex; justify-content:space-between; align-items:center;">
+
+        <div>
+          <p>{{ product.name }}</p>
+          <input type="number"
+                 [(ngModel)]="product.price">
+        </div>
+
+        <button (click)="removeProduct(i)"
+                style="background:red; color:white;">
+          Remove
+        </button>
+
+      </div>
+
+      <hr>
+
+    </div>
+
+    <h4>Add New Product</h4>
+
+    <input type="text"
+           [(ngModel)]="newProductName"
+           placeholder="Product Name">
+
+    <input type="number"
+           [(ngModel)]="newProductPrice"
+           placeholder="Price">
+
+    <button (click)="addNewProduct()" style="margin-top:10px;">
+      Add Product
+    </button>
+
+    <div style="text-align:right; margin-top:15px;">
+
+      <button (click)="saveChanges()">
+        Save
+      </button>
+
+      <button (click)="closePopup()"
+              style="margin-left:10px;">
+        Cancel
+      </button>
+
+    </div>
+
+  </div>
+</div>

@@ -1,0 +1,49 @@
+<div style="display: flex; justify-content: center; align-items: center; height: 100vh; background-color: #f4f6f9;">
+
+  <div style="background: white; padding: 40px; width: 420px; 
+              border-radius: 12px; 
+              box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+              text-align: center;">
+
+    <h2 style="margin-bottom: 25px; font-size: 26px;">User Details</h2>
+
+    <form #form="ngForm" (ngSubmit)="submitForm(form.value)">
+
+      <input type="text"
+             name="name"
+             placeholder="Enter Name"
+             ngModel
+             required
+             style="width: 100%; padding: 10px; margin-bottom: 15px; font-size: 16px;">
+
+      <input type="email"
+             name="email"
+             placeholder="Enter Email"
+             ngModel
+             required
+             style="width: 100%; padding: 10px; margin-bottom: 15px; font-size: 16px;">
+
+      <select name="gender"
+              ngModel
+              required
+              style="width: 100%; padding: 10px; margin-bottom: 20px; font-size: 16px;">
+        <option value="">Select Gender</option>
+        <option>Male</option>
+        <option>Female</option>
+      </select>
+
+      <button type="submit"
+              style="width: 100%; padding: 12px; font-size: 16px;
+                     background-color: #1976d2;
+                     color: white;
+                     border: none;
+                     border-radius: 6px;
+                     cursor: pointer;">
+        Submit
+      </button>
+
+    </form>
+
+  </div>
+
+</div>

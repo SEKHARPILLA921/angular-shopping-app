@@ -1,0 +1,16 @@
+<h2>Cart Items</h2>
+
+<div *ngFor="let item of cartService.getItems()">
+  <h3>{{ item.name }}</h3>
+  <p>Price: ${{ item.price }}</p>
+  <hr>
+</div>
+
+<div *ngIf="cartService.getItems().length === 0">
+  <p>No items in cart</p>
+</div>
+
+<button routerLink="/products" style="margin-top:20px; padding:8px 15px;">
+  ⬅ Back to Products
+</button>
+
